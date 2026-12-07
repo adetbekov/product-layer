@@ -310,3 +310,14 @@ def test_warmplace_student_may_pick_a_tutors_slot(tmp_path):
         ("subjects", True),
     ]:
         assert any(re.search(p, field) for p in rules) is bad, field
+
+
+def test_stb_remembered_payment_details_are_not_group_members():
+    rules = load_rules("stb-split-flow")["forbid_asks"]
+    for field, bad in [
+        ("how friends should pay (asked once, then remembered)", False),
+        ("group members", True),
+        ("who is a member of the split", True),
+        ("participants", True),
+    ]:
+        assert any(re.search(p, field) for p in rules) is bad, field
