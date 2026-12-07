@@ -12,7 +12,7 @@ RULES = {
     "states": {"parse": ["loading", "error"], "select": ["empty"]},
     "forbid_asks": [
         r"price|amount|sum|total|cost|service",
-        r"member|participant|people|who (is|are) (in|here)",
+        r"\bmembers?\b|participant|people|who (is|are) (in|here)",  # whole word: "remembered" is not a member
         r"\bname\b|username",
     ],
     "require_asks": [r"item|dish|ate|position|order|what"],

@@ -44,7 +44,9 @@ and warmplace hidden checks from 0/2 to 2/2.
 Where v0.2 is weaker:
 - It ties szilu, while v0.1 led 15:9 on a different sample, so twelve verdicts do not settle it.
 - Its states score is below szilu's.
-- It fails the Telegram case's hidden checks.
+- It failed the Telegram case's hidden checks. The December fix to the Telegram module passes them 2/2 and wins the
+  blind review against v0.2 4:0 on that case; the other cases were not rerun
+  ([notes](bench/results/2026-12-07-telegram/notes.md)).
 
 Details: [notes](bench/results/2026-10-31-v0.2/notes.md).
 
