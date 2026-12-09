@@ -11,7 +11,7 @@ product fails its user. It never edits the product and never judges looks.
 
 Engine: Playwright CLI, agent-browser or a direct DevTools session
 (`--engine cdp`, about 10 times faster per step, the choice for crowd runs)
-through `scripts/pc.py`, one interface (setup in `README.md`). Decisions: Liquid d1-ultra for easy crowd
+through `scripts/pc.py`, one interface (setup in `README.md`). Decisions: Liquid d1.3-ultra for easy crowd
 steps, Claude Haiku for the rest, Sonnet for walk and stuck steps.
 
 ## Fixed principles
@@ -67,7 +67,7 @@ steps, Claude Haiku for the rest, Sonnet for walk and stuck steps.
 1. `scripts/personas.py sample` builds personas, at least a third of them hard.
 2. `scripts/crowd.py plan --engine cdp` writes one persona prompt per persona
    and variant.
-3. Run them: `crowd.py run` (d1-ultra first, Haiku and Sonnet on escalation,
+3. Run them: `crowd.py run` (d1.3-ultra first, Haiku and Sonnet on escalation,
    parallel) or one fresh Haiku subagent per prompt when no Anthropic key is
    set; it calls `./act auto` and decides only the steps d1 hands back.
 4. `crowd.py aggregate` gives the funnel and drop-off points per variant.

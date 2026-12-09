@@ -97,7 +97,7 @@ The model that decides sets the price of a run, not the browser engine.
 
 | Tier | Decides | Takes |
 |---|---|---|
-| light | d1-ultra (`scripts/d1.py`): one request of choice / yes-no / score questions over the persona, the page's controls and the screenshot; the choice is drawn from its probabilities | clicks among visible controls, going back, done, quit |
+| light | d1.3-ultra (`scripts/d1.py`): one request of choice / yes-no / score questions over the persona, the page's controls and the screenshot; the choice is drawn from its probabilities | clicks among visible controls, going back, done, quit |
 | medium | Claude Haiku, tree + screenshot | d1 unsure (choice confidence < 0.5, done or quit between 0.2 and 0.8), text and form input, a control on screen missing from the tree, an error screen |
 | hard | Claude Sonnet, tree + screenshot | the last action changed nothing; the page is not recognised (no controls, confusion score >= 2.5 of 3); walk mode always |
 

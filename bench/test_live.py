@@ -241,8 +241,11 @@ def test_d1_ask_sends_data_url_and_model(monkeypatch):
     monkeypatch.setenv("LIQUID_AI_API_KEY", "k")
     monkeypatch.setattr(d1.urllib.request, "urlopen", fake)
     ans, usage = d1.ask(None, {"q": {"type": "noul", "instructions": "?"}}, images=[b"\xff\xd8\xff\xe0jpeg"])
-    assert sent["model"] == "d1-ultra" and sent["images"][0].startswith("data:image/jpeg;base64,")
+    assert sent["model"] == "d1.3-ultra" and sent["images"][0].startswith("data:image/jpeg;base64,")
     assert ans["q"]["noul"] == 0.9 and usage["cost"] == pytest.approx(1000 / 1e6 * d1.PRICE_IN)
+    monkeypatch.setenv("PC_D1_MODEL", "d1.2")  # rollback to another model is an env change, no code
+    load("d1").ask(None, {"q": {"type": "noul", "instructions": "?"}})
+    assert sent["model"] == "d1.2"
 
 
 def test_pc_translates_commands_for_agent_browser(monkeypatch):

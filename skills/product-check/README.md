@@ -29,7 +29,7 @@ CLI names (click, dblclick, hover, fill, type, select, check, uncheck, press, go
 console). Not covered: iframes, new tabs, file upload, drag. `pc.py close` stops the browser; an idle daemon stops
 itself after `$PC_CDP_IDLE` seconds (default 1800).
 
-Python 3.11+, stdlib only. The light decision tier and `look --ask` need `LIQUID_AI_API_KEY` (Liquid d1-ultra,
+Python 3.11+, stdlib only. The light decision tier and `look --ask` need `LIQUID_AI_API_KEY` (Liquid d1.3-ultra,
 `https://api.liquid.ai/v1/systemone`, about $0.00005 per step). Crowd runs over the API also need
 `pip install anthropic` and `ANTHROPIC_API_KEY`.
 
@@ -44,7 +44,7 @@ Python 3.11+, stdlib only. The light decision tier and `look --ask` need `LIQUID
 | `references/report.md` | finding format, verdict, RED / YELLOW / WHITE / GREEN filter, dedup |
 | `scripts/pc.py` | engine wrapper (Playwright CLI, agent-browser or cdp): logged actions, diff after each action, `changed: false`, stream wait, screenshots <= 512 px, metrics |
 | `scripts/cdp.py` | the cdp engine: session daemon, minimal websocket client, page snapshot in one evaluate |
-| `scripts/d1.py` | light tier: d1-ultra questions about the page and the screen, routing to Haiku / Sonnet |
+| `scripts/d1.py` | light tier: d1.3-ultra questions about the page and the screen, routing to Haiku / Sonnet |
 | `scripts/personas.py` | stratified persona sampler and validator |
 | `scripts/crowd.py` | crowd plan, runs routed d1 -> Haiku -> Sonnet, funnel and drop-off aggregation, steps per tier, cost |
 
