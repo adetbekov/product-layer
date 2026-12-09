@@ -68,9 +68,26 @@ Sessions need Playwright CLI 0.1.23 and agent-browser 0.27.0 on `PATH`. `cases/c
 file for a crowd run on the shop's two variants (`/check-shop/` and `/check-shop/?variant=b`). Latest results:
 [`results/2026-11-01-product-check-cdp`](results/2026-11-01-product-check-cdp/notes.md) (`--engine cdp` against
 Playwright CLI: same funnel, step time; `engines.py` replays a crowd run on each engine);
-[`results/2026-11-01-product-check-v0.2`](results/2026-11-01-product-check-v0.2/notes.md) (decision tiers d1-ultra /
-Haiku / Sonnet, vision, `check-visual`); earlier:
+[`results/2026-11-01-product-check-v0.2`](results/2026-11-01-product-check-v0.2/notes.md) (decision tiers d1 / Haiku /
+Sonnet, vision, `check-visual`); earlier:
 [`results/2026-10-31-product-check-v0.1`](results/2026-10-31-product-check-v0.1/notes.md).
+
+### d1 model eval
+
+`d1_eval.py` tests a change of the Liquid d1 model behind product-check's light tier on fixed data: the 242 d1
+requests of the JEB-2059 crowd run, rebuilt by replaying its sessions (`d1/set.jsonl`, screenshots in `d1/looks/`),
+and four `look --ask` screens of `check-visual`. Each step is labelled from the fixture with the moves that bring
+the persona closer to the goal. `score` routes every answer through `d1.route` as a crowd run does and reports how
+often d1 decides, how often it is wrong, latency and cost: at the shipped thresholds, and at the thresholds nearest
+to them at which the new model is no worse than the old one.
+
+```bash
+python bench/d1_eval.py run --out DIR --model OLD --model NEW     # LIQUID_AI_API_KEY; ~$0.03, 4 requests at a time
+python bench/d1_eval.py score --out DIR --model OLD --model NEW   # DIR/report.md
+python bench/d1_eval.py capture                                   # rebuild the set after d1.py changes (needs Chrome)
+```
+
+Latest: [`results/2026-12-09-d1.3-ultra`](results/2026-12-09-d1.3-ultra/notes.md).
 
 ## Cases
 

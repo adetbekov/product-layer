@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Light decision tier for product-check: Liquid d1-ultra over /v1/systemone. Stdlib only.
+"""Light decision tier for product-check: Liquid d1.3-ultra over /v1/systemone. Stdlib only.
 
 One request answers several named questions about the same state in one forward pass and returns probabilities;
 the model writes no text. Used by crowd.py for cheap persona steps and by pc.py for questions about a screenshot.
@@ -9,7 +9,7 @@ the model writes no text. Used by crowd.py for cheap persona steps and by pc.py 
                          images=[jpeg_bytes])
 
 Env: $LIQUID_AI_API_KEY (required), $PC_D1_URL (default https://api.liquid.ai/v1/systemone), $PC_D1_MODEL
-(default d1-ultra). Images go as `data:image/...;base64,` URLs; keep them <= 512 px (pc.py look) and the state
+(default d1.3-ultra). Images go as `data:image/...;base64,` URLs; keep them <= 512 px (pc.py look) and the state
 <= 1000 tokens. Questions must be in English: the model reads Russian and Kazakh poorly.
 
 The policy questions follow the indexed action space of browser-use/jev-ultrafast (MIT): one operation question plus
@@ -26,7 +26,7 @@ import urllib.error
 import urllib.request
 
 URL = os.environ.get("PC_D1_URL", "https://api.liquid.ai/v1/systemone")
-MODEL = os.environ.get("PC_D1_MODEL", "d1-ultra")
+MODEL = os.environ.get("PC_D1_MODEL", "d1.3-ultra")
 PRICE_IN = 0.042  # $ per MTok of input; output is free. Used only when the API omits usage.cost.
 
 # Escalation thresholds (JEB-2058): below CONFIDENT a choice goes to the medium tier; a yes/no inside BAND is unsure.
@@ -42,12 +42,12 @@ REF = re.compile(r"\[ref=(e\d+)\]")
 MAX_TARGETS = 24  # choice allows 26 options; two stay free for "type" and "back"
 
 
-def ask(state, questions, images=(), timeout=60, retries=1):
+def ask(state, questions, images=(), timeout=60, retries=1, model=None):
     """Answers and usage for `questions` about `state` (text, JSON or None) and optional image bytes."""
     key = os.environ.get("LIQUID_AI_API_KEY")
     if not key:
         raise RuntimeError("LIQUID_AI_API_KEY is not set")
-    body = {"model": MODEL, "state": state, "questions": questions}
+    body = {"model": model or MODEL, "state": state, "questions": questions}
     if images:
         body["images"] = [data_url(b) for b in images]
     req = urllib.request.Request(URL, data=json.dumps(body).encode(), method="POST", headers={

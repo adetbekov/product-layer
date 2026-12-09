@@ -3,7 +3,7 @@
 
     crowd.py plan --personas personas.json --flow flow.json --variant A=URL --variant B=URL --out DIR \
         [--driver mixed|haiku|sonnet] [--engine playwright|agent-browser|cdp] [--no-look]
-    crowd.py run --out DIR [--workers 10]                  # over the API: d1-ultra, Claude Haiku / Sonnet on escalation
+    crowd.py run --out DIR [--workers 10]                  # over the API: d1.3-ultra, Claude Haiku / Sonnet on escalation
     crowd.py auto RUN_DIR                                  # agent-driven mixed runs: d1 plays steps until escalation
     crowd.py record --out DIR RUN --input-tokens N --output-tokens N    # agent-driven runs: log what a session used
     crowd.py aggregate --out DIR                           # funnel.md + funnel.json, steps per tier, cost
@@ -12,7 +12,7 @@ Each step goes to the cheapest decision maker that can take it (`--driver mixed`
 
 | tier | decides | when |
 |---|---|---|
-| d1 | Liquid d1-ultra (`d1.py`): choice / noul / score, text + screenshot | clicks among visible controls, go back, done, quit |
+| d1 | Liquid d1.3-ultra (`d1.py`): choice / noul / score, text + screenshot | clicks among visible controls, go back, done, quit |
 | haiku | Claude Haiku | d1 unsure (confidence < 0.5, yes/no in 0.2-0.8), text input, control on screen but not in tree |
 | sonnet | Claude Sonnet | the last action changed nothing, page not recognised (no controls, lost) |
 
